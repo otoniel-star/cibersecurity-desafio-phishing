@@ -21,19 +21,19 @@ Laboratório prático focado na simulação de um ataque de Engenharia Social (P
 
 ### 1. Inicialização e Seleção do Vetor
 Acesso ao terminal como root e configuração do menu do SEToolkit para colheita de credenciais via clonagem de página.
-![Menu SEToolkit](Img/print1.png)
+![Menu SEToolkit](Img/01-kali-ip.png)
 
 ### 2. Configuração do IP e Alvo
 Definição do endereço IP de escuta do Kali Linux e inserção da URL do serviço simulado.
-![Configuração do IP](Img/print2.png)
+![Configuração do IP](Img/02-set-menu.png)
 
 ### 3. Acesso da Vítima à Página Falsa
 Visualização da página clonada no navegador da vítima. Observe que o layout é idêntico ao original, mas a barra de navegação denuncia o endereço IP em vez do domínio oficial.
-![Página Clonada](Img/print3.png)
+![Página Clonada](Img/03-cloned-page.png.png)
 
 ### 4. Captura de Credenciais em Tempo Real
 Ao submeter os dados no formulário, as credenciais são interceptadas em texto claro no terminal do atacante.
-![Credenciais Capturadas](Img/print4.png)
+![Credenciais Capturadas](Img/04-captured-creds.png)
 
 ---
 
