@@ -43,3 +43,29 @@ Para evitar que usuários e organizações caiam nesse tipo de golpe:
 1. **Verificação de URL/Domínio:** Conferir sempre o endereço completo na barra do navegador antes de digitar senhas;
 2. **Uso Obrigatório de MFA/2FA:** A autenticação em duas etapas impede que o criminoso acesse a conta mesmo tendo a senha em mãos;
 3. **Treinamento e Conscientização:** Campanhas contínuas de *Security Awareness* para transformar colaboradores em "Firewalls Humanos".
+
+---
+
+## 🧩 Desafios Encontrados e Soluções (Troubleshooting)
+
+Durante a montagem do laboratório no VirtualBox, alguns obstáculos de rede e ambiente foram resolvidos:
+
+* **Isolamento de Rede entre as VMs (NAT vs. Host-Only):** Inicialmente, o Kali Linux estava em modo **NAT** (`10.0.2.15`) e o Windows 7 em **Host-Only** (`192.168.56.101`), impedindo a comunicação.
+  * *Solução:* Adição de um segundo adaptador de rede no Kali em modo **Host-Only** (`192.168.56.102`), mantendo os dois na mesma sub-rede.
+* **Interface Desconectada no Windows 7:** O comando `ipconfig` retornava *"mídia desconectada"*.
+  * *Solução:* Ativação da opção **Conectar Adaptador de Rede** no menu de dispositivos do VirtualBox.
+* **Falha no Site Cloner / Ambiente Offline:** A clonagem direta de sites externos (como o LinkedIn) falhou por bloqueios e ausência de rota externa.
+  * *Solução:* Uso da opção **Web Templates** do SEToolkit (template Google), permitindo executar o laboratório 100% offline na rede interna.
+* **Imagens não carregadas na página falsa:** No Internet Explorer do Windows 7, as imagens externas apareceram quebradas por falta de acesso à internet na rede *Host-Only*, mas o formulário de login funcionou normalmente para a captura das credenciais.
+
+---
+
+## 📝 Conclusão e Aprendizados
+* **Facilidade de Execução vs. Impacto:** O laboratório demonstrou na prática como vetores de Engenharia Social (fase de *Exploitation* no framework **PTES**) exigem poucos recursos técnicos para simular páginas legítimas.
+* **Importância da Camada Humana:** Mesmo com firewalls e antivírus ativos, a captura de credenciais em texto claro ocorreu porque o usuário confiou na interface visual sem validar a URL (`http://192.168.56.102`).
+* **Defesa em Profundidade:** A combinação de **conscientização do usuário** + **autenticação multifator (MFA)** é essencial para mitigar esse tipo de ataque.
+
+---
+
+## 📚 Referência
+* Desafio proposto no bootcamp de Cibersegurança da DIO — Repositório base: [cassiano-dio/cibersecurity-desafio-phishing](https://github.com/cassiano-dio/cibersecurity-desafio-phishing)
